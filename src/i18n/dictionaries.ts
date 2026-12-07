@@ -1,3 +1,5 @@
+import ar from "./ar";
+
 export const LANGUAGES = [
   { code: "en", label: "EN", name: "English" },
   { code: "es", label: "ES", name: "Español" },

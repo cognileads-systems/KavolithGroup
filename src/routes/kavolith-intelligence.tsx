@@ -20,16 +20,17 @@ import {
   rangeForCurrency,
   type BaseCurrency,
   type Currency,
+  type RangePair,
 } from "@/components/site/pricing";
 
 const SITE = "https://kavolith.com";
 
 /** Founding-client reservation pricing: list figures are pre-FOUNDER30 anchors. */
-const INTELLIGENCE_SETUP = {
+const INTELLIGENCE_SETUP: RangePair = {
   list: { INR: [114300, 214300], USD: [1360, 2570], EUR: [1240, 2360] },
   now: { INR: [80000, 150000], USD: [950, 1800], EUR: [870, 1650] },
 };
-const INTELLIGENCE_MONTHLY = {
+const INTELLIGENCE_MONTHLY: RangePair = {
   list: { INR: [21430, 42860], USD: [250, 500], EUR: [230, 460] },
   now: { INR: [15000, 30000], USD: [175, 350], EUR: [160, 320] },
 };

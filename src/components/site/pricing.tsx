@@ -55,10 +55,12 @@ export function CurrencyToggle({
   currency,
   onChange,
   className = "",
+  currencies = CURRENCIES,
 }: {
   currency: Currency;
   onChange: (c: Currency) => void;
   className?: string;
+  currencies?: readonly Currency[];
 }) {
   return (
     <div
@@ -66,7 +68,7 @@ export function CurrencyToggle({
       aria-label="Select display currency"
       className={`inline-flex items-center gap-1 rounded-full border border-border bg-surface p-1 ${className}`}
     >
-      {CURRENCIES.map((c) => (
+      {currencies.map((c) => (
         <button
           key={c}
           type="button"
@@ -339,11 +341,19 @@ function CheckIcon() {
 
 function PricingGridBase({ tiers, note }: { tiers: Tier[]; note?: string }) {
   const [currency, setCurrency] = useState<Currency>("USD");
+  const supportsAed = tiers.every(
+    (tier) =>
+      typeof tier.setup.now.USD === "number" &&
+      typeof tier.setup.list.USD === "number" &&
+      (!tier.monthly ||
+        (typeof tier.monthly.now.USD === "number" && typeof tier.monthly.list.USD === "number")),
+  );
+  const currencyOptions = supportsAed ? CURRENCIES : CURRENCIES.filter((c) => c !== "AED");
 
   return (
     <div>
       <div className="mb-6 flex flex-wrap items-center gap-3">
-        <CurrencyToggle currency={currency} onChange={setCurrency} />
+        <CurrencyToggle currency={currency} onChange={setCurrency} currencies={currencyOptions} />
         <DiscountBadge />
         <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
           Approximate conversions
@@ -419,7 +429,7 @@ function PricingGridBase({ tiers, note }: { tiers: Tier[]; note?: string }) {
 
 
             <meta itemProp="priceCurrency" content={currency} />
-            <meta itemProp="price" content={String(t.setup.now[currency])} />
+            <meta itemProp="price" content={String(amountForCurrency(t.setup.now, currency))} />
           </article>
         ))}
       </div>
