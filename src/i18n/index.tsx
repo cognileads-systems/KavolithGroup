@@ -78,6 +78,7 @@ const TRANSLATED_PROPS = [
   "note",
   "label",
   "placeholder",
+  "suffix",
   "aria-label",
 ];
 
@@ -105,11 +106,11 @@ export function Translate({ children }: { children: ReactNode }) {
 }
 
 export function LanguageSwitcher({ className = "" }: { className?: string }) {
-  const { lang, setLang } = useLanguage();
+  const { lang, setLang, t } = useLanguage();
   return (
     <div
       role="group"
-      aria-label="Select language"
+      aria-label={t("Select language")}
       className={`inline-flex items-center gap-1 rounded-full border border-border bg-surface p-1 ${className}`}
     >
       {LANGUAGES.map((l) => (

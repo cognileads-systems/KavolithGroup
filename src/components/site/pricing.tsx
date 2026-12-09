@@ -117,6 +117,7 @@ export function PriceLine({
 }) {
   const show = (v: number | [number, number]) =>
     Array.isArray(v) ? formatRange(currency, v) : formatMoney(currency, v);
+  const monthSuffix = currency === "AED" && suffix === "/ month" ? "/mo" : "";
   return (
     <div>
       <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
@@ -127,11 +128,14 @@ export function PriceLine({
       </div>
       <div className="mt-1 flex items-baseline gap-2">
         <span className={`font-display text-accent ${size === "lg" ? "text-2xl" : "text-xl"}`}>
-          <bdi dir="ltr">{show(Array.isArray(pair.now.USD) ? rangeForCurrency(pair.now as RangeAmount, currency) : amountForCurrency(pair.now as Amount, currency))}</bdi>
+            <bdi dir="ltr">
+              {show(Array.isArray(pair.now.USD) ? rangeForCurrency(pair.now as RangeAmount, currency) : amountForCurrency(pair.now as Amount, currency))}
+              {monthSuffix}
+            </bdi>
         </span>
-        {suffix && (
+          {suffix && !monthSuffix && (
           <span className="font-mono text-[11px] text-muted-foreground">
-            {currency === "AED" && suffix === "/ month" ? "/mo" : suffix}
+              {suffix}
           </span>
         )}
       </div>
@@ -341,12 +345,15 @@ function CheckIcon() {
 
 function PricingGridBase({ tiers, note }: { tiers: Tier[]; note?: string }) {
   const [currency, setCurrency] = useState<Currency>("USD");
+  const hasUsdValue = (value: number | [number, number] | undefined) =>
+    typeof value === "number" ||
+    (Array.isArray(value) && value.length === 2 && value.every((part) => typeof part === "number"));
   const supportsAed = tiers.every(
     (tier) =>
-      typeof tier.setup.now.USD === "number" &&
-      typeof tier.setup.list.USD === "number" &&
+      hasUsdValue(tier.setup.now.USD) &&
+      hasUsdValue(tier.setup.list.USD) &&
       (!tier.monthly ||
-        (typeof tier.monthly.now.USD === "number" && typeof tier.monthly.list.USD === "number")),
+        (hasUsdValue(tier.monthly.now.USD) && hasUsdValue(tier.monthly.list.USD))),
   );
   const currencyOptions = supportsAed ? CURRENCIES : CURRENCIES.filter((c) => c !== "AED");
 
