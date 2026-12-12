@@ -9,10 +9,20 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as ServicesRouteImport } from './routes/services'
 import { Route as McpRouteImport } from './routes/mcp'
+import { Route as KavolithIntelligenceRouteImport } from './routes/kavolith-intelligence'
+import { Route as KavolithAutomationRouteImport } from './routes/kavolith-automation'
+import { Route as KavolithRouteImport } from './routes/kavolith'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CognileadsOsRouteImport } from './routes/cognileads-os'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ToolsIndexRouteImport } from './routes/tools/index'
+import { Route as ToolsWebsiteAuditRouteImport } from './routes/tools/website-audit'
 import { Route as ApiContactRouteImport } from './routes/api/contact'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
@@ -20,9 +30,19 @@ import { Route as ApiToolsWebsiteAuditRouteImport } from './routes/api/tools/web
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 
+const ToolsRoute = ToolsRouteImport.update({
+  id: '/tools',
+  path: '/tools',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
 const McpRoute = McpRouteImport.update({
@@ -30,15 +50,55 @@ const McpRoute = McpRouteImport.update({
   path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
+const KavolithIntelligenceRoute = KavolithIntelligenceRouteImport.update({
+  id: '/kavolith-intelligence',
+  path: '/kavolith-intelligence',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KavolithAutomationRoute = KavolithAutomationRouteImport.update({
+  id: '/kavolith-automation',
+  path: '/kavolith-automation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KavolithRoute = KavolithRouteImport.update({
+  id: '/kavolith',
+  path: '/kavolith',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CognileadsOsRoute = CognileadsOsRouteImport.update({
+  id: '/cognileads-os',
+  path: '/cognileads-os',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsIndexRoute = ToolsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ToolsRoute,
+} as any)
+const ToolsWebsiteAuditRoute = ToolsWebsiteAuditRouteImport.update({
+  id: '/website-audit',
+  path: '/website-audit',
+  getParentRoute: () => ToolsRoute,
 } as any)
 const ApiContactRoute = ApiContactRouteImport.update({
   id: '/api/contact',
@@ -76,24 +136,43 @@ const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
+  '/cognileads-os': typeof CognileadsOsRoute
+  '/contact': typeof ContactRoute
+  '/kavolith': typeof KavolithRoute
+  '/kavolith-automation': typeof KavolithAutomationRoute
+  '/kavolith-intelligence': typeof KavolithIntelligenceRoute
   '/mcp': typeof McpRoute
+  '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/tools': typeof ToolsRouteWithChildren
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/contact': typeof ApiContactRoute
+  '/tools/website-audit': typeof ToolsWebsiteAuditRoute
+  '/tools/': typeof ToolsIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/api/tools/website-audit': typeof ApiToolsWebsiteAuditRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
+  '/cognileads-os': typeof CognileadsOsRoute
+  '/contact': typeof ContactRoute
+  '/kavolith': typeof KavolithRoute
+  '/kavolith-automation': typeof KavolithAutomationRoute
+  '/kavolith-intelligence': typeof KavolithIntelligenceRoute
   '/mcp': typeof McpRoute
+  '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/contact': typeof ApiContactRoute
+  '/tools/website-audit': typeof ToolsWebsiteAuditRoute
+  '/tools': typeof ToolsIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/api/tools/website-audit': typeof ApiToolsWebsiteAuditRoute
@@ -101,12 +180,22 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
+  '/cognileads-os': typeof CognileadsOsRoute
+  '/contact': typeof ContactRoute
+  '/kavolith': typeof KavolithRoute
+  '/kavolith-automation': typeof KavolithAutomationRoute
+  '/kavolith-intelligence': typeof KavolithIntelligenceRoute
   '/mcp': typeof McpRoute
+  '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/tools': typeof ToolsRouteWithChildren
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/contact': typeof ApiContactRoute
+  '/tools/website-audit': typeof ToolsWebsiteAuditRoute
+  '/tools/': typeof ToolsIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/api/tools/website-audit': typeof ApiToolsWebsiteAuditRoute
@@ -115,36 +204,65 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
     | '/auth'
+    | '/cognileads-os'
+    | '/contact'
+    | '/kavolith'
+    | '/kavolith-automation'
+    | '/kavolith-intelligence'
     | '/mcp'
+    | '/services'
     | '/sitemap.xml'
+    | '/tools'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/api/contact'
+    | '/tools/website-audit'
+    | '/tools/'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
     | '/api/tools/website-audit'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
     | '/auth'
+    | '/cognileads-os'
+    | '/contact'
+    | '/kavolith'
+    | '/kavolith-automation'
+    | '/kavolith-intelligence'
     | '/mcp'
+    | '/services'
     | '/sitemap.xml'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/api/contact'
+    | '/tools/website-audit'
+    | '/tools'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
     | '/api/tools/website-audit'
   id:
     | '__root__'
     | '/'
+    | '/about'
     | '/auth'
+    | '/cognileads-os'
+    | '/contact'
+    | '/kavolith'
+    | '/kavolith-automation'
+    | '/kavolith-intelligence'
     | '/mcp'
+    | '/services'
     | '/sitemap.xml'
+    | '/tools'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/api/contact'
+    | '/tools/website-audit'
+    | '/tools/'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
     | '/api/tools/website-audit'
@@ -152,9 +270,17 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   AuthRoute: typeof AuthRoute
+  CognileadsOsRoute: typeof CognileadsOsRoute
+  ContactRoute: typeof ContactRoute
+  KavolithRoute: typeof KavolithRoute
+  KavolithAutomationRoute: typeof KavolithAutomationRoute
+  KavolithIntelligenceRoute: typeof KavolithIntelligenceRoute
   McpRoute: typeof McpRoute
+  ServicesRoute: typeof ServicesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ToolsRoute: typeof ToolsRouteWithChildren
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   ApiContactRoute: typeof ApiContactRoute
@@ -165,11 +291,25 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/tools': {
+      id: '/tools'
+      path: '/tools'
+      fullPath: '/tools'
+      preLoaderRoute: typeof ToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mcp': {
@@ -179,11 +319,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/kavolith-intelligence': {
+      id: '/kavolith-intelligence'
+      path: '/kavolith-intelligence'
+      fullPath: '/kavolith-intelligence'
+      preLoaderRoute: typeof KavolithIntelligenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kavolith-automation': {
+      id: '/kavolith-automation'
+      path: '/kavolith-automation'
+      fullPath: '/kavolith-automation'
+      preLoaderRoute: typeof KavolithAutomationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kavolith': {
+      id: '/kavolith'
+      path: '/kavolith'
+      fullPath: '/kavolith'
+      preLoaderRoute: typeof KavolithRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cognileads-os': {
+      id: '/cognileads-os'
+      path: '/cognileads-os'
+      fullPath: '/cognileads-os'
+      preLoaderRoute: typeof CognileadsOsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth': {
       id: '/auth'
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -192,6 +374,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/tools/': {
+      id: '/tools/'
+      path: '/'
+      fullPath: '/tools/'
+      preLoaderRoute: typeof ToolsIndexRouteImport
+      parentRoute: typeof ToolsRoute
+    }
+    '/tools/website-audit': {
+      id: '/tools/website-audit'
+      path: '/website-audit'
+      fullPath: '/tools/website-audit'
+      preLoaderRoute: typeof ToolsWebsiteAuditRouteImport
+      parentRoute: typeof ToolsRoute
     }
     '/api/contact': {
       id: '/api/contact'
@@ -238,11 +434,31 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface ToolsRouteChildren {
+  ToolsWebsiteAuditRoute: typeof ToolsWebsiteAuditRoute
+  ToolsIndexRoute: typeof ToolsIndexRoute
+}
+
+const ToolsRouteChildren: ToolsRouteChildren = {
+  ToolsWebsiteAuditRoute: ToolsWebsiteAuditRoute,
+  ToolsIndexRoute: ToolsIndexRoute,
+}
+
+const ToolsRouteWithChildren = ToolsRoute._addFileChildren(ToolsRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   AuthRoute: AuthRoute,
+  CognileadsOsRoute: CognileadsOsRoute,
+  ContactRoute: ContactRoute,
+  KavolithRoute: KavolithRoute,
+  KavolithAutomationRoute: KavolithAutomationRoute,
+  KavolithIntelligenceRoute: KavolithIntelligenceRoute,
   McpRoute: McpRoute,
+  ServicesRoute: ServicesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ToolsRoute: ToolsRouteWithChildren,
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
