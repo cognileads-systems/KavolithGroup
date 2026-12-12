@@ -11,24 +11,23 @@ export const Route = createFileRoute("/auth")({
   component: AuthPage,
   head: () => ({
     meta: [
-      { title: "Access VectraSyn // Operator Authentication" },
+      { title: "Access Kavolith Group // Operator Authentication" },
       {
         name: "description",
         content:
-          "Sign in or provision a VectraSyn operator account to access the autonomous AI SDR control plane.",
+          "Sign in or provision a Kavolith Group operator account to access the enterprise systems control plane.",
       },
-      { property: "og:title", content: "Access VectraSyn // Operator Authentication" },
+      { property: "og:title", content: "Access Kavolith Group // Operator Authentication" },
       {
         property: "og:description",
-        content: "Operator authentication for the VectraSyn AI SDR control plane.",
+        content: "Operator authentication for the Kavolith Group systems control plane.",
       },
-      { property: "og:url", content: "https://cognileadssystems.lovable.app/auth" },
+      { property: "og:url", content: "https://kavolith.com/auth" },
       { name: "robots", content: "noindex, nofollow" },
     ],
-    links: [{ rel: "canonical", href: "https://cognileadssystems.lovable.app/auth" }],
+    links: [{ rel: "canonical", href: "https://kavolith.com/auth" }],
   }),
 });
-
 
 function isSafeRelative(path: string) {
   return path.startsWith("/") && !path.startsWith("//");
@@ -92,7 +91,7 @@ function AuthPage() {
           &gt; operator.auth
         </div>
         <h1 className="text-xl font-semibold">
-          {mode === "signin" ? "Access VectraSyn" : "Provision Operator"}
+          {mode === "signin" ? "Access Kavolith Group" : "Provision Operator"}
         </h1>
         <p className="mt-2 text-xs text-muted-foreground uppercase tracking-[0.2em]">
           {mode === "signin" ? "authenticate to continue" : "create a new operator account"}
@@ -137,8 +136,8 @@ function AuthPage() {
             {busy
               ? "// transmitting..."
               : mode === "signin"
-              ? "&gt; sign in"
-              : "&gt; create account"}
+                ? "&gt; sign in"
+                : "&gt; create account"}
           </button>
         </form>
 
@@ -157,9 +156,7 @@ function AuthPage() {
           onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
           className="mt-6 w-full text-[10px] uppercase tracking-[0.25em] text-muted-foreground hover:text-cyan transition-colors"
         >
-          {mode === "signin"
-            ? "no account? // provision operator"
-            : "have an account? // sign in"}
+          {mode === "signin" ? "no account? // provision operator" : "have an account? // sign in"}
         </button>
       </div>
     </main>

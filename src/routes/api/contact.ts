@@ -27,13 +27,16 @@ export const Route = createFileRoute("/api/contact")({
 
         const parsed = contactSchema.safeParse(raw);
         if (!parsed.success) {
-          console.warn("[VectraSyn] contact validation failed:", parsed.error.flatten());
-          return Response.json({ ok: false }, { status: 400 });
+          console.warn("[Kavolith Group] contact validation failed:", parsed.error.flatten());
+          return Response.json(
+            { ok: false, status: "invalid", error: parsed.error.flatten() },
+            { status: 400 },
+          );
         }
         const body = parsed.data;
 
         const payload = {
-          source: "vectrasyn.systems//web",
+          source: "kavolith.com/web",
           received_at: new Date().toISOString(),
           lead: {
             name: body.name ?? null,
@@ -46,6 +49,7 @@ export const Route = createFileRoute("/api/contact")({
 
         const results: Record<string, unknown> = {};
         let hadFailure = false;
+        let deliveredToAny = false;
 
         // 1) Email alert framework
         const resendKey = process.env.RESEND_API_KEY;
@@ -62,18 +66,22 @@ export const Route = createFileRoute("/api/contact")({
               body: JSON.stringify({
                 from: alertFrom,
                 to: [alertTo],
-                subject: `[VectraSyn] New inbound lead: ${body.email}`,
+                subject: `[Kavolith Group] New inbound enquiry: ${body.email}`,
                 text: JSON.stringify(payload, null, 2),
               }),
             });
-            results.email = { status: r.status };
-            if (!r.ok) hadFailure = true;
+            results.email = { status: r.status, delivered: r.ok };
+            if (!r.ok) {
+              hadFailure = true;
+            } else {
+              deliveredToAny = true;
+            }
           } catch (e) {
-            results.email = { error: String(e) };
+            results.email = { error: String(e), delivered: false };
             hadFailure = true;
           }
         } else {
-          results.email = { status: "logged" };
+          results.email = { status: "not_configured", delivered: false };
         }
 
         // 2) Make.com webhook
@@ -85,22 +93,52 @@ export const Route = createFileRoute("/api/contact")({
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify(payload),
             });
-            results.make = { status: r.status };
-            if (!r.ok) hadFailure = true;
+            results.make = { status: r.status, delivered: r.ok };
+            if (!r.ok) {
+              hadFailure = true;
+            } else {
+              deliveredToAny = true;
+            }
           } catch (e) {
-            results.make = { error: String(e) };
+            results.make = { error: String(e), delivered: false };
             hadFailure = true;
           }
         } else {
-          results.make = { status: "not_configured" };
+          results.make = { status: "not_configured", delivered: false };
         }
 
+        // Distinct delivery states:
+        // - "failed": configured upstream destination returned an error
+        // - "delivered": successfully dispatched to configured external channels
+        // - "accepted": valid enquiry accepted and logged locally; upstream channels unconfigured
+        const deliveryState = hadFailure ? "failed" : deliveredToAny ? "delivered" : "accepted";
+
         console.log(
-          "[VectraSyn] contact submission:",
-          JSON.stringify({ payload, results }),
+          `[Kavolith Group] contact submission [${deliveryState}]:`,
+          JSON.stringify({ payload, results, delivery_state: deliveryState }),
         );
 
-        return Response.json({ ok: !hadFailure });
+        if (deliveryState === "failed") {
+          return Response.json(
+            {
+              ok: false,
+              status: "failed",
+              error: "Upstream delivery failure encountered.",
+              results,
+            },
+            { status: 502 },
+          );
+        }
+
+        return Response.json({
+          ok: true,
+          status: deliveryState,
+          message:
+            deliveryState === "delivered"
+              ? "Enquiry received and delivered to notification channels."
+              : "Enquiry accepted and logged locally. Upstream notification channels not configured in environment.",
+          results,
+        });
       },
     },
   },

@@ -14,7 +14,13 @@ export default defineTool({
   title: "List My Leads",
   description: "List the inbound leads captured by the signed-in user, newest first.",
   inputSchema: {
-    limit: z.number().int().min(1).max(100).optional().describe("Max number of leads to return (default 20)."),
+    limit: z
+      .number()
+      .int()
+      .min(1)
+      .max(100)
+      .optional()
+      .describe("Max number of leads to return (default 20)."),
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: async ({ limit }, ctx) => {

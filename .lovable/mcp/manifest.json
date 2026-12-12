@@ -5,21 +5,19 @@
   "auth": {
     "type": "oauth",
     "issuer": "https://wfmnlfjwbdvsdjmhgnlz.supabase.co/auth/v1",
-    "accepted_audiences": [
-      "authenticated"
-    ]
+    "accepted_audiences": ["authenticated"]
   },
   "mcp": {
     "server": {
       "name": "cognileads-systems-mcp",
       "version": "0.1.0",
-      "title": "VectraSyn"
+      "title": "Kavolith Group"
     },
     "tools": [
       {
         "name": "submit_lead",
         "title": "Submit Lead",
-        "description": "Capture a new inbound lead in the signed-in user's VectraSyn pipeline. Use for prospect names, emails, companies, and inbound messages.",
+        "description": "Capture a new inbound lead in the signed-in user's Kavolith Group pipeline. Use for prospect names, emails, companies, and inbound messages.",
         "annotations": {
           "readOnlyHint": false,
           "destructiveHint": false,
@@ -49,10 +47,7 @@
               "description": "Inbound message or context about the lead."
             }
           },
-          "required": [
-            "email",
-            "message"
-          ]
+          "required": ["email", "message"]
         },
         "outputSchema": null
       },
