@@ -1,9 +1,26 @@
-# VectraSyn
+# Kavolith Group
 
-> Autonomous AI SDR infrastructure that qualifies, enriches, and matches inbound prospects in under 120 seconds — 24/7/365.
+> Autonomous AI systems engineering, digital workforce activation, and business transformation platforms.
 
-VectraSyn engineers digital-employee workflows and automation infrastructure for revenue teams. The platform combines a neural qualification kernel, Make.com orchestration, and a Python FastAPI backend to deliver autonomous inbound SDR coverage.
+Kavolith Group designs, builds, and deploys production-grade autonomous intelligence systems, digital employees, and revenue automation infrastructure for forward-looking enterprises.
 
-## Pages
+## Divisions
 
-- [Home](/): Overview of the VectraSyn AI SDR infrastructure, live system auditor, and architecture.
+- **01 — Kavolith:** Business development, strategic transformation, commercial engineering, and enterprise systems deployment.
+- **02 — Kavolith Automation:** Deterministic automation pipelines, Make.com orchestration, CRM integrations, ERP synchronizations, and operational workflows.
+- **03 — Kavolith Intelligence:** Digital employees, autonomous agents, neural knowledge kernels, and cognitive reasoning architectures.
+- **04 — CogniLeads OS:** Flagship autonomous outbound revenue acceleration engine, high-speed lead scoring, multi-signal enrichment, and CRM synchronization.
+
+## Architecture & Capabilities
+
+- **Continuous Cinematic Presentation:** Interactive scroll-driven platform showcasing the 10 operational scenes of Kavolith Group.
+- **Digital Employee Architecture:** 24/7 autonomous workers operating within strictly governed commercial boundaries.
+- **CogniLeads OS Platform:** Sub-second qualification, deterministic revenue pipelines, and deep intelligence systems.
+- **Security & Governance:** Strict air-gapped credentials, role-based operator controls, and transparent delivery auditing.
+
+## Pages & Endpoints
+
+- [Home](/): Complete overview of the Kavolith Group ecosystem, 4 division storyboards, and CogniLeads OS flagship platform.
+- [Auth](/auth): Operator authentication and control plane access (restricted).
+- [/api/contact](/api/contact): Inbound enterprise partnership and consultation gateway.
+- [/sitemap.xml](/sitemap.xml): Index of publicly accessible resources.

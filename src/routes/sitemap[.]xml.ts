@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
-const BASE_URL = "https://cognileadssystems.lovable.app";
+const BASE_URL = "https://kavolith.com";
 
 interface SitemapEntry {
   path: string;
@@ -15,6 +15,15 @@ export const Route = createFileRoute("/sitemap.xml")({
       GET: async () => {
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0" },
+          { path: "/about", changefreq: "monthly", priority: "0.8" },
+          { path: "/services", changefreq: "weekly", priority: "0.9" },
+          { path: "/kavolith", changefreq: "weekly", priority: "0.8" },
+          { path: "/kavolith-automation", changefreq: "weekly", priority: "0.8" },
+          { path: "/kavolith-intelligence", changefreq: "weekly", priority: "0.8" },
+          { path: "/cognileads-os", changefreq: "weekly", priority: "0.8" },
+          { path: "/tools", changefreq: "weekly", priority: "0.9" },
+          { path: "/tools/website-audit", changefreq: "weekly", priority: "0.9" },
+          { path: "/contact", changefreq: "monthly", priority: "0.8" },
         ];
 
         const urls = entries.map((e) =>
